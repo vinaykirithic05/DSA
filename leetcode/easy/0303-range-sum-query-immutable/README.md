@@ -44,23 +44,28 @@ numArray.sumRange(0, 5); // return (-2) + 0 + 3 + (-5) + 2 + (-1) = -3
 ## Solution
 
 **Language:** Java  
-**Runtime:** 8 ms (beats 84.60%)  
-**Memory:** 47 MB (beats 91.03%)  
-**Submitted:** 2026-12-08T15:33:36.983Z  
+**Runtime:** 8 ms (beats 84.79%)  
+**Memory:** 47.2 MB (beats 62.62%)  
+**Submitted:** 2026-12-12T03:37:15.665Z  
 
 ```java
 class NumArray {
     private final int[] prefix;
 
     public NumArray(int[] nums) {
-        prefix = new int[nums.length + 1];
-        for(int i = 0 ; i < nums.length; i ++){
-            prefix[i + 1] = prefix[i] + nums[i];
+        prefix = new int[nums.length];
+        prefix[0] = nums[0];
+        for (int i = 1; i < nums.length; i++) {
+            prefix[i] = prefix[i - 1] + nums[i];
         }
     }
-    
+
     public int sumRange(int left, int right) {
-     return prefix[right+1] - prefix[left];   
+        if (left == 0) {
+            return prefix[right];
+        } else {
+            return prefix[right]-prefix[left-1];
+        }
     }
 }
 
